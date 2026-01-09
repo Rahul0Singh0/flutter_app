@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/todo_model.dart';
 import '../widgets/add_todo_input.dart';
 import '../widgets/todo_item.dart';
+import '../widgets/edit_todo_sheet.dart';
 
 class TodoScreen extends StatefulWidget {
   final bool isDarkMode;
@@ -46,6 +47,13 @@ class _TodoScreenState extends State<TodoScreen> {
     });
   }
 
+  void _editTodo(int index, String newTitle) {
+    setState(() {
+      _todos[index].title = newTitle;
+    });
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,6 +93,19 @@ class _TodoScreenState extends State<TodoScreen> {
                             todo: _todos[index],
                             onToggle: () => _toggleTodo(index),
                             onDelete: () => _deleteTodo(index),
+                            onEdit: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                                ),
+                                builder: (_) => EditTodoSheet(
+                                  initialText: _todos[index].title,
+                                  onSave: (newText) => _editTodo(index, newText),
+                                ),
+                              );
+                            },
                           );
                         },
                       ),
